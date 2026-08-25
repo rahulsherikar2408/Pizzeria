@@ -1,0 +1,40 @@
+<div class="table-responsive">
+  <table class="table table-bordered table-hover align-middle mb-0">
+    <tbody>
+      <tr>
+
+        <!-- ingredient Image -->
+        <td class="col-3 col-sm-4 text-center ingredient-image">
+          <img
+            [src]="ingredient.image"
+            [alt]="ingredient.tname"
+            class="img-fluid"
+          />
+        </td>
+
+        <!-- Ingredient Name -->
+        <td class="col-6 col-sm-4">
+          <span class="fw-bold">{{ ingredient.tname }}</span>
+          <span class="fw-bold ms-3">{{ ingredient.price | currency: 'INR' }}</span>
+        </td>
+
+        <!-- Ingredient Add -->
+        <td class="col-3 col-sm-4 text-center ingredient-action">
+          <div class="d-flex justify-content-center align-items-center gap-2">
+            <input
+              type="checkbox"
+              class="form-check-input m-0"
+              [checked]="selected"
+              (change)="onSelectionChange($event)"
+              [id]="ingredient.id"
+            />
+            <label class="text-success fw-bold mb-0" [for]="ingredient.id">
+              Add
+            </label>
+          </div>
+        </td>
+
+      </tr>
+    </tbody>
+  </table>
+</div>

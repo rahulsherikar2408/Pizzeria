@@ -1,0 +1,78 @@
+<div class="header-container">
+
+  <!-- Navbar -->
+  <nav class="navbar bg-black navbar-expand-lg fixed-top" data-bs-theme="dark">
+    <div class="container-fluid">
+      <!-- Pizzeria Title -->
+      <a class="navbar-brand text-lg" routerLink="/home">Pizzeria</a>
+
+      <!-- Pizzeria Logo -->
+      <a class="navbar-brand" routerLink="/home">
+        <img
+          src=".\assets\pizzeriaLogo.jpg"
+          alt="Pizzeria Logo"
+          width="70"
+          height="45"
+        />
+      </a>
+
+      <!-- Hamburger Menu -->
+      <button
+        class="navbar-toggler"
+        type="button"
+        data-bs-toggle="collapse"
+        data-bs-target="#navbarNav"
+        aria-controls="navbarNav"
+        aria-expanded="false"
+        aria-label="Toggle navigation"
+      >
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <!-- Navigation Routes -->
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav">
+          <li class="nav-item">
+            <a class="nav-link" routerLink="/home" routerLinkActive="active"
+              >Home</a
+            >
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" routerLink="/order" routerLinkActive="active"
+              >Order Pizza</a
+            >
+          </li>
+          <li class="nav-item">
+            <a
+              class="nav-link"
+              routerLink="/buildurpizza"
+              routerLinkActive="active"
+              >Build Ur Pizza</a
+            >
+          </li>
+        </ul>
+        <a class="navbar-brand ms-lg-auto" routerLink="/cart">
+          <button type="button" class="btn btn-warning fw-bold">
+            <i class="bi bi-cart3"></i> Shopping Cart
+            <span class="badge rounded bg-dark text-light fw-bold">{{
+              count
+            }}</span>
+          </button>
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="main-content">
+    <router-outlet></router-outlet>
+  </main>
+
+  <!-- Footer -->
+  <div
+    class="text-center bg-secondary p-3 w-100 position-relative bottom-0"
+    style="--bs-bg-opacity: 0.4"
+  >
+    Copyrights &copy; 2026 Pizzeria. All rights reserved.
+  </div>
+
+</div>

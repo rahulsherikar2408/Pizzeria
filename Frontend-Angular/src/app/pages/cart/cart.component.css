@@ -1,0 +1,40 @@
+.card {
+    box-shadow: 0px 0px 4px 2px rgb(128, 128, 128);
+}
+
+.cart-item {
+  gap: 15px;
+  padding: 12px 5px;
+  border-bottom: 1px solid #949494;
+}
+
+.pizza-image img {
+  object-fit: contain;
+}
+
+.pizza-details{
+  width: 160px;
+}
+
+.quantity-control {
+  border-radius: 8px;
+  gap: 5px;
+}
+
+.quantity-control button {
+  width: 35px;
+  height: 35px;
+  padding: 0;
+}
+
+.quantity-control span {
+  min-width: 25px;
+}
+
+#ingredientsList {
+  transition: 0.3s ease-in;
+}
+
+.checkout-button button{
+  width: 100px;
+}

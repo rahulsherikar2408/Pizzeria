@@ -1,0 +1,175 @@
+<div class="container py-4">
+  <h2 class="text-center mb-4">Checkout</h2>
+  <div class="row g-4">
+
+    <!-- Checkout Form -->
+    <div class="col-12 col-lg-7">
+      <div class="card rounded-0">
+        <div class="card-header">
+          <h4 class="mb-0">Customer Details</h4>
+        </div>
+
+        <!-- Form Card -->
+        <div class="card-body">
+          <form #checkoutForm="ngForm" (ngSubmit)="placeOrder()">
+
+            <!-- Name Field -->
+            <div class="mb-3">
+              <label for="name" class="form-label">Name</label>
+              <input
+                type="text"
+                class="form-control"
+                name="name"
+                id="name"
+                required
+                [(ngModel)]="customer.name"
+                #nameField="ngModel"
+              />
+              <div
+                *ngIf="nameField.invalid && nameField.touched"
+                class="text-danger small mt-1"
+              >
+                <span *ngIf="nameField.errors?.['required']">
+                  Name is required
+                </span>
+              </div>
+            </div>
+
+            <!-- Phone Number Fiedl -->
+            <div class="mb-3">
+              <label for="phoneNumber" class="form-label">Phone Number</label>
+              <input
+                type="text"
+                class="form-control"
+                name="phoneNumber"
+                id="phoneNumber"
+                required
+                [(ngModel)]="customer.phoneNumber"
+                #phoneNumberField="ngModel"
+              />
+              <div
+                *ngIf="phoneNumberField.invalid && phoneNumberField.touched"
+                class="text-danger small mt-1"
+              >
+                <span *ngIf="phoneNumberField.errors?.['required']">
+                  Phone Number is required
+                </span>
+              </div>
+            </div>
+
+            <!-- Address Field -->
+            <div class="mb-3">
+              <label for="address" class="form-label">Delivery Address</label>
+              <input
+                type="text"
+                class="form-control"
+                name="address"
+                id="address"
+                required
+                [(ngModel)]="customer.address"
+                #addressField="ngModel"
+              />
+              <div
+                *ngIf="addressField.invalid && addressField.touched"
+                class="text-danger small mt-1"
+              >
+                <span *ngIf="addressField.errors?.['required']">
+                  Address is required
+                </span>
+              </div>
+            </div>
+
+            <!-- Payment Method Field -->
+            <div class="mb-4">
+              <label for="modeOfPayment" class="form-label"
+                >Payement Method</label
+              >
+              <select
+                name="modeOfPayment"
+                id="modeOfPayment"
+                class="form-select"
+                required
+                [(ngModel)]="customer.modeOfPayment"
+                #paymentMethodField="ngModel"
+              >
+                <option value="">Select payment method</option>
+                <option value="COD">Cash on Delivery</option>
+              </select>
+              <div
+                *ngIf="paymentMethodField.invalid && paymentMethodField.touched"
+                class="text-danger small mt-1"
+              >
+                Please select a payment method.
+              </div>
+            </div>
+
+            <!-- Place Order Button -->
+            <button
+              type="submit"
+              class="btn btn-primary"
+              [disabled]="checkoutForm.invalid"
+            >
+              Place Order
+            </button>
+
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- Order Summary -->
+    <div class="col-12 col-lg-5">
+      <div class="card rounded-0">
+        <div class="card-header">
+          <h4 class="mb-0">Order Summary</h4>
+        </div>
+        <div class="card-body">
+
+          <!-- Item Name and Quantity -->
+          <div
+            *ngFor="let item of pizzaCartItems"
+            class="d-flex justify-content-between mb-3"
+          >
+            <span>{{ item.pizza.name }} × {{ item.quantity }}</span>
+            <span>{{
+              item.pizza.price * item.quantity | currency: "INR"
+            }}</span>
+          </div>
+
+          <!-- Ingredient Name -->
+          <div
+            *ngFor="let ingredient of ingredientCartItems"
+            class="d-flex justify-content-between mb-2"
+          >
+            <span>+ {{ ingredient.tname }}</span>
+            <span>{{ ingredient.price | currency: "INR" }}</span>
+          </div>
+
+          <hr />
+
+          <!-- Pizza Cost -->
+          <div class="d-flex justify-content-between mb-2">
+            <span> Pizza </span>
+            <span>{{ totalPizzaCost | currency: "INR" }}</span>
+          </div>
+
+          <!-- Ingredient Cost -->
+          <div class="d-flex justify-content-between mb-2">
+            <span> Ingredients </span>
+            <span>{{ totalIngredientCost | currency: "INR" }}</span>
+          </div>
+
+          <hr />
+
+          <!-- Grand Totol -->
+          <div class="d-flex justify-content-between">
+            <h4 class="fw-bold">Total</h4>
+            <h4 class="fw-bold">{{ grandTotal | currency: "INR" }}</h4>
+          </div>
+
+        </div>
+      </div>
+    </div>
+    
+  </div>
+</div>

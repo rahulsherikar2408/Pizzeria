@@ -1,0 +1,22 @@
+
+.ingredient-image {
+  width: auto;
+}
+
+.ingredient-image img {
+  width: 58px;
+  height: 50px;
+  object-fit: contain;
+}
+
+.ingredient-action {
+  width: auto;
+}
+
+.form-check-input {
+  cursor: pointer;
+}
+
+.ingredient-action label {
+  cursor: pointer;
+}
